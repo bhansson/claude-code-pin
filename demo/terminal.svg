@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="312" viewBox="0 0 900 312" role="img" aria-label="pin: /plugin install pin --marketplace bhansson/claude-code-pin, then /pin and /unpin">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 15px; fill: #cdd6f4; white-space: pre; }
+    .dim { fill: #7f849c; }
+    .accent { fill: #d97757; }
+    .bold { font-weight: 700; }
+    .title { fill: #9399b2; font-size: 13px; }
+  </style>
+
+  <rect width="900" height="312" rx="12" fill="#1e1e2e"/>
+  <rect width="900" height="36" rx="12" fill="#181825"/>
+  <rect y="24" width="900" height="12" fill="#181825"/>
+  <circle cx="22" cy="18" r="6" fill="#f38ba8"/>
+  <circle cx="42" cy="18" r="6" fill="#f9e2af"/>
+  <circle cx="62" cy="18" r="6" fill="#a6e3a1"/>
+  <text x="450" y="23" text-anchor="middle" class="title">claude</text>
+
+  <rect x="28" y="56" width="844" height="66" rx="8" fill="none" stroke="#d97757" stroke-width="1.5"/>
+  <text x="46" y="84"><tspan class="accent bold">✻ pin</tspan></text>
+  <text x="46" y="108" class="dim">Pin Claude's latest answer in a side pane, so it stays in view.</text>
+
+  <text x="34" y="160"><tspan class="dim">❯ </tspan>/plugin install pin --marketplace bhansson/claude-code-pin</text>
+  <line x1="28" y1="188" x2="872" y2="188" stroke="#45475a"/>
+  <text x="34" y="220"><tspan class="dim">❯ </tspan>/pin</text>
+  <text x="34" y="256"><tspan class="accent">  /pin        </tspan>Pin Claude's latest answer in a side pane</text>
+  <text x="34" y="282" class="dim">  /unpin      Clear the pinned answer and close the pane</text>
+</svg>
