@@ -1,0 +1,8 @@
+{
+  "name": "pin",
+  "version": "0.1.0",
+  "description": "Pin Claude's latest answer in a side pane",
+  "author": { "name": "bhansson" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
