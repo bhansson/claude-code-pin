@@ -19,20 +19,11 @@ Type "Give me a numbered checklist of 8 steps to launch a small online store. Ke
 Enter
 Sleep 25s
 
-Type "Now explain step 1 in detail, with examples. Be thorough."
-Enter
-Sleep 40s
-
-# Without pin, the checklist has scrolled out of view. Pin it after asking again.
-Type "Repeat the checklist exactly as before."
-Enter
-Sleep 20s
-
 Type "/pin"
 Enter
 Sleep 3s
 
-Type "Explain step 2 in detail, with examples. Be thorough."
+Type "Now explain step 1 in detail, with examples. Be thorough."
 Enter
 Sleep 40s
 
