@@ -1,12 +1,13 @@
 # Run `vhs demo/demo.tape` from the repo root, then make the GIF:
 # ffmpeg -i demo/raw.mp4 -vf "setpts=PTS/4,fps=6,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=32:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" demo/pin.gif
+# The GIF plays at 4x, so typing speeds here are 4x slower than they look.
 Output demo/raw.mp4
 
 Set Shell zsh
 Set FontSize 16
 Set Width 1600
 Set Height 900
-Set TypingSpeed 40ms
+Set TypingSpeed 120ms
 Set Theme "Catppuccin Mocha"
 
 Hide
@@ -17,11 +18,13 @@ Show
 
 Type "Give me a numbered checklist of 8 steps to launch a small online store. Keep each step to one line."
 Enter
-Sleep 25s
-
-Type "/pin"
-Enter
+Wait+Screen@60s /done \d+:\d+/
 Sleep 3s
+
+Type@500ms "/pin"
+Sleep 2s
+Enter
+Sleep 4s
 
 Type "Now explain step 1 in detail, with examples. Be thorough."
 Enter
