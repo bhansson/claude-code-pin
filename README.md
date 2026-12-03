@@ -2,6 +2,8 @@
 
 A Claude Code mod that pins Claude's latest answer in a side pane, so a long list of points stays in view while the conversation moves on.
 
+![A numbered checklist scrolls out of view, then stays visible in a side pane after /pin](demo/pin.gif)
+
 ## Install
 
 At the prompt of a Claude Code terminal session:
