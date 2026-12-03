@@ -18,7 +18,7 @@ Answer `y` to add the marketplace, then pick a scope.
 - `/pin` again replaces it with the newest answer.
 - `/unpin` clears the pane and closes it.
 
-The pane opens beside the chat in terminals 110 columns or wider.
+In the fullscreen renderer (`/tui fullscreen`) the pane docks beside the chat. In the classic renderer it opens above the prompt.
 
 ## License
 
