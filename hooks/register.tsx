@@ -33,11 +33,11 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
-    const { Box, Text } = $.ui.resolve(e)
+    const { Box, Text, Markdown } = $.ui.resolve(e)
     const text = await read($, pinned)
     return (
       <Box flexDirection="column">
-        <Text>{text || 'Nothing pinned. Run /pin after an answer.'}</Text>
+        {text ? <Markdown text={text} /> : <Text dimColor>Nothing pinned. Run /pin after an answer.</Text>}
       </Box>
     )
   })
