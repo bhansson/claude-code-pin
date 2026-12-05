@@ -1,6 +1,6 @@
 {
   "name": "pin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Pin Claude's latest answer in a side pane",
   "author": { "name": "bhansson" },
   "license": "MIT",

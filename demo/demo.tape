@@ -11,7 +11,7 @@ Set TypingSpeed 120ms
 Set Theme "Catppuccin Mocha"
 
 Hide
-Type "cd ~/web && clear && env -u CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_NO_FLICKER=1 ~/.local/bin/claude --plugin-dir ~/web/claude-code-pin"
+Type "cd ~/web && clear && env -u CLAUDE_CODE_CHILD_SESSION CLAUDE_CODE_NO_FLICKER=1 DISABLE_AUTOUPDATER=1 ~/.local/bin/claude --plugin-dir ~/web/claude-code-pin"
 Enter
 Sleep 10s
 Show
@@ -21,10 +21,18 @@ Enter
 Wait+Screen@60s /done \d+:\d+/
 Sleep 3s
 
+# A second answer, so the checklist is no longer the latest.
+Type "Which step takes the longest? One sentence."
+Enter
+Sleep 15s
+
+# /pin lists both answers; 2 picks the checklist.
 Type@500ms "/pin"
 Sleep 2s
 Enter
-Sleep 4s
+Sleep 6s
+Type@500ms "2"
+Sleep 5s
 
 Type "Now explain step 1 in detail, with examples. Be thorough."
 Enter
