@@ -1,5 +1,5 @@
 declare module 'claude-code' {
   interface PluginState {
-    pin: { last: Shaped<string>; pinned: Shaped<string> }
+    pin: { recent: Shaped<string[]>; pinned: Shaped<string>; isPicking: Shaped<boolean> }
   }
 }
