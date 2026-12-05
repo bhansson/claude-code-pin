@@ -5,7 +5,7 @@
 A Claude Code mod that pins one of Claude's answers in a side pane, so a long list of points stays in view while the conversation moves on. Missed the moment? `/pin` lets you pick from the last 9 answers.
 
 <p align="center">
-  <img src="demo/pin.gif" width="760" alt="Claude answers with a numbered checklist, /pin is typed, and the checklist stays in a side pane while a long answer scrolls past">
+  <img src="demo/pin.gif" width="760" alt="Claude answers with a numbered checklist and then a short follow-up. /pin lists both answers, 2 picks the checklist, and it stays in a side pane while a long answer scrolls past">
 </p>
 
 ## ❯ Install
