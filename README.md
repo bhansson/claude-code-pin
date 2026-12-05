@@ -22,9 +22,8 @@ Answer `y` to add the marketplace, then pick a scope.
 
 | Command | What it does |
 | --- | --- |
-| `/pin` | Puts Claude's latest answer in a pane titled "Pinned". Run it again to replace it with the newest answer. |
-| `/pin 2` | Pins the answer before the latest one (up to `/pin 9`). |
-| `/pins` | Lists the last 9 answers. Press a number, or use the arrows and Enter, to pin one. `0` cancels. |
+| `/pin` | Lists the last 9 answers, newest first. Enter pins the latest; press a number, or use the arrows, to pin another. `0` cancels. |
+| `/pin 2` | Pins the answer before the latest one directly (up to `/pin 9`). |
 | `/unpin` | Clears the pane and closes it. |
 
 In the fullscreen renderer (`/tui fullscreen`) the pane docks beside the chat. In the classic renderer it opens above the prompt.

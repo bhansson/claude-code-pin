@@ -18,9 +18,8 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'pin',
-      description: "Pin Claude's latest answer in a side pane (/pin 2 for the one before)",
+      description: 'Pick one of the recent answers to pin in a side pane (/pin 2 pins the one before the latest)',
     })
-    await $.command.register({ name: 'pins', description: 'Pick one of the recent answers to pin' })
     await $.command.register({ name: 'unpin', description: 'Clear the pinned answer and close the pane' })
     return next(e)
   })
@@ -33,21 +32,23 @@ export const register: Register = on => {
 
   on('command.run', { command: 'pin' }, async ($, e) => {
     const list = await read($, recent)
-    const back = e.args.trim() ? Number(e.args.trim()) : 1
+    if (!list.length) return { text: 'Nothing to pin yet.' }
+
+    const arg = e.args.trim()
+    if (!arg && list.length > 1) {
+      await update($, isPicking, () => true)
+      await $.ui.open({ id: PANE, title: 'Pick an answer', focus: true })
+      return { text: 'Pick an answer: Enter pins the latest, or press its number.' }
+    }
+
+    const back = arg ? Number(arg) : 1
     if (!Number.isInteger(back) || back < 1) return { text: 'Usage: /pin or /pin <n>, where 1 is the latest answer.' }
     const text = list[list.length - back]
-    if (!text) return { text: list.length ? `Only ${list.length} recent answers.` : 'Nothing to pin yet.' }
+    if (!text) return { text: `Only ${list.length} recent answers.` }
     await update($, pinned, () => text)
     await update($, isPicking, () => false)
     await $.ui.open({ id: PANE, title: 'Pinned' })
     return { text: 'Pinned.' }
-  })
-
-  on('command.run', { command: 'pins' }, async $ => {
-    if (!(await read($, recent)).length) return { text: 'Nothing to pin yet.' }
-    await update($, isPicking, () => true)
-    await $.ui.open({ id: PANE, title: 'Pick an answer', focus: true })
-    return { text: 'Pick an answer: press its number, or use the arrows and Enter.' }
   })
 
   on('command.run', { command: 'unpin' }, async $ => {
@@ -84,7 +85,7 @@ export const register: Register = on => {
     const text = await read($, pinned)
     return (
       <Box flexDirection="column">
-        {text ? <Markdown text={text} /> : <Text dimColor>Nothing pinned. Run /pin or /pins.</Text>}
+        {text ? <Markdown text={text} /> : <Text dimColor>Nothing pinned. Run /pin after an answer.</Text>}
       </Box>
     )
   })
